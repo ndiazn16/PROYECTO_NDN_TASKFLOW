@@ -1,0 +1,28 @@
+<nav class="bg-blue-600 text-white p-4">
+    <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center">
+            <i class="material-icons mr-2">assignment</i>
+            <span class="font-bold text-xl">NDN TaskFlow</span>
+        </div>
+        <div class="flex items-center">
+            <span class="mr-4" id="usuarioNombre"></span>
+            <button onclick="cerrarSesion()" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">
+                Salir
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+    window.location.href = '/src/pages/login/Login.html';
+}
+
+// Mostrar nombre del usuario
+const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+if (usuario.nombre) {
+    document.getElementById('usuarioNombre').textContent = usuario.nombre;
+}
+</script>

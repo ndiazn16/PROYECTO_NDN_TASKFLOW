@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Sistema de Gestión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div class="grid md:grid-cols-2">
+            <!-- Lado izquierdo - Información -->
+            <div class="bg-gradient-to-br from-blue-600 to-purple-700 p-8 text-white flex flex-col justify-center">
+                <div class="animate-float mb-6">
+                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                        <i class="material-icons text-blue-600 text-4xl">assignment</i>
+                    </div>
+                </div>
+                
+                <h1 class="text-3xl font-bold mb-4">NDN TaskFlow</h1>
+                <p class="text-xl mb-6 opacity-90">Sistema de Gestión de Tareas para Microempresas</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <i class="material-icons">check_circle</i>
+                        <span>Gestión de usuarios y roles</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="material-icons">check_circle</i>
+                        <span>Control de tareas en tiempo real</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="material-icons">check_circle</i>
+                        <span>Módulo de pedidos con código único</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="material-icons">check_circle</i>
+                        <span>Reportes y estadísticas</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="material-icons">check_circle</i>
+                        <span>Notificaciones en tiempo real</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lado derecho - Login/Información -->
+            <div class="p-8 flex flex-col justify-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">¡Bienvenido!</h2>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="text-sm text-gray-700">
+                        <strong class="text-blue-700">Sistema listo para usar.</strong><br>
+                        Por favor inicia sesión para acceder a todas las funcionalidades.
+                    </p>
+                </div>
+                
+                <div class="space-y-4 mb-6">
+                    <h3 class="font-semibold text-gray-700">Credenciales de prueba:</h3>
+                    
+                    <div class="grid grid-cols-1 gap-2 text-sm">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <span class="font-bold text-purple-600">Administrador:</span><br>
+                            admin@ndntaskflow.com / admin123
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <span class="font-bold text-blue-600">Encargado:</span><br>
+                            encargado@ndntaskflow.com / 123456
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <span class="font-bold text-green-600">Empleado:</span><br>
+                            empleado@ndntaskflow.com / 123456
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="/src/pages/login/Login.html" 
+                   class="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition duration-300 transform hover:scale-105">
+                    Ir al Login
+                </a>
+                
+                <p class="text-xs text-gray-500 text-center mt-4">
+                    © 2024 NDN TaskFlow - Todos los derechos reservados
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

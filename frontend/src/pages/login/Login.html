@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-purple-700 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-8">
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="material-icons text-white text-4xl">assignment</i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">NDN TaskFlow</h2>
+            <p class="text-gray-600">Inicia sesión para continuar</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <div class="input-field">
+                <i class="material-icons prefix">email</i>
+                <input type="email" id="correo" class="validate" required>
+                <label for="correo">Correo electrónico</label>
+            </div>
+
+            <div class="input-field">
+                <i class="material-icons prefix">lock</i>
+                <input type="password" id="contrasena" class="validate" required>
+                <label for="contrasena">Contraseña</label>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Ingresar
+            </button>
+        </form>
+
+        <div class="mt-4 text-center text-sm text-gray-600">
+            <p>Usuarios de prueba:</p>
+            <p>admin@ndntaskflow.com / admin123</p>
+            <p>encargado@ndntaskflow.com / 123456</p>
+            <p>empleado@ndntaskflow.com / 123456</p>
+        </div>
+    </div>
+
+    <script type="module" src="./Login.ts"></script>
+</body>
+</html>

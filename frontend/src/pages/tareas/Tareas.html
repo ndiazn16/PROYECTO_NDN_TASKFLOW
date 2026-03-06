@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Gestión de Tareas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div id="navbar"></div>
+    
+    <div class="flex">
+        <div id="sidebar"></div>
+        
+        <main class="flex-1 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold">Gestión de Tareas</h1>
+                <div>
+                    <button onclick="cambiarVista('mis-tareas')" 
+                            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mr-2">
+                        Mis Tareas
+                    </button>
+                    <button onclick="abrirModalTarea()" 
+                            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 flex items-center">
+                        <i class="material-icons left">add</i>
+                        Nueva Tarea
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="bg-white rounded shadow mb-6">
+                <div class="border-b">
+                    <nav class="flex">
+                        <button onclick="cambiarEstado('todas')" 
+                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800" 
+                                id="tab-todas">
+                            Todas
+                        </button>
+                        <button onclick="cambiarEstado('Pendiente')" 
+                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800"
+                                id="tab-pendiente">
+                            Pendientes
+                        </button>
+                        <button onclick="cambiarEstado('En progreso')" 
+                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800"
+                                id="tab-progreso">
+                            En Progreso
+                        </button>
+                        <button onclick="cambiarEstado('Completada')" 
+                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800"
+                                id="tab-completada">
+                            Completadas
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Tabla de tareas (Vista Tabla) -->
+            <div id="vistaTabla" class="bg-white rounded shadow overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Título</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Descripción</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prioridad</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Responsable</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha Límite</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaTareas" class="divide-y divide-gray-200">
+                        <!-- Se llena con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Vista Kanban -->
+            <div id="vistaKanban" class="hidden grid grid-cols-4 gap-4">
+                <div class="bg-gray-200 p-4 rounded">
+                    <h3 class="font-bold mb-3 text-yellow-600">Pendientes</h3>
+                    <div id="kanban-pendiente" class="space-y-2"></div>
+                </div>
+                <div class="bg-gray-200 p-4 rounded">
+                    <h3 class="font-bold mb-3 text-blue-600">En Progreso</h3>
+                    <div id="kanban-progreso" class="space-y-2"></div>
+                </div>
+                <div class="bg-gray-200 p-4 rounded">
+                    <h3 class="font-bold mb-3 text-green-600">Completadas</h3>
+                    <div id="kanban-completada" class="space-y-2"></div>
+                </div>
+                <div class="bg-gray-200 p-4 rounded">
+                    <h3 class="font-bold mb-3 text-red-600">Retrasadas</h3>
+                    <div id="kanban-retrasada" class="space-y-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tarea -->
+    <div id="modalTarea" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold" id="modalTareaTitulo">Nueva Tarea</h2>
+                <button onclick="cerrarModalTarea()" class="text-gray-500 hover:text-gray-700">
+                    <i class="material-icons">close</i>
+                </button>
+            </div>
+            
+            <form id="formTarea">
+                <input type="hidden" id="tareaId">
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Título *</label>
+                        <input type="text" id="titulo" required
+                               class="w-full border rounded p-2">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Descripción</label>
+                        <textarea id="descripcion" rows="3"
+                                  class="w-full border rounded p-2"></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Prioridad *</label>
+                            <select id="prioridad" class="w-full border rounded p-2" required>
+                                <option value="Alta">Alta</option>
+                                <option value="Media" selected>Media</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Estado *</label>
+                            <select id="estado_tarea" class="w-full border rounded p-2" required>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En progreso">En Progreso</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Retrasada">Retrasada</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Responsable *</label>
+                            <select id="id_responsable" class="w-full border rounded p-2" required>
+                                <option value="">Seleccionar responsable</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Fecha Límite</label>
+                            <input type="date" id="fecha_limite" 
+                                   class="w-full border rounded p-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-6">
+                    <button type="button" onclick="cerrarModalTarea()" 
+                            class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">
+                        Cancelar
+                    </button>
+                    <button type="submit" 
+                            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                        Guardar Tarea
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Tarea -->
+    <div id="modalDetalleTarea" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-lg w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Detalle de Tarea</h2>
+                <button onclick="cerrarModalDetalle()" class="text-gray-500 hover:text-gray-700">
+                    <i class="material-icons">close</i>
+                </button>
+            </div>
+            
+            <div id="detalleTarea" class="space-y-3">
+                <!-- Se llena con JavaScript -->
+            </div>
+
+            <div class="flex justify-end gap-2 mt-4">
+                <button onclick="cerrarModalDetalle()" 
+                        class="bg-gray-300 px-4 py-2 rounded">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./Tareas.ts"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Notificaciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div id="navbar"></div>
+    
+    <div class="flex">
+        <div id="sidebar"></div>
+        
+        <main class="flex-1 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold">Notificaciones</h1>
+                <div class="flex gap-2">
+                    <button onclick="marcarTodasLeidas()" 
+                            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 flex items-center gap-2">
+                        <i class="material-icons">done_all</i>
+                        Marcar todas como leídas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="border-b">
+                    <nav class="flex">
+                        <button onclick="cambiarFiltro('todas')" 
+                                class="px-6 py-3 text-sm font-medium border-b-2 transition"
+                                id="tab-todas">
+                            Todas
+                        </button>
+                        <button onclick="cambiarFiltro('no-leidas')" 
+                                class="px-6 py-3 text-sm font-medium border-b-2 transition"
+                                id="tab-no-leidas">
+                            No leídas
+                            <span id="contadorNoLeidas" class="ml-2 bg-red-500 text-white px-2 py-0.5 rounded-full text-xs"></span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Lista de notificaciones -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div id="listaNotificaciones" class="divide-y divide-gray-200">
+                    <!-- Se llena con JavaScript -->
+                </div>
+                
+                <div id="sinNotificaciones" class="hidden p-8 text-center text-gray-500">
+                    <i class="material-icons text-5xl mb-2">notifications_none</i>
+                    <p>No hay notificaciones para mostrar</p>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            <div class="mt-4 flex justify-between items-center">
+                <div class="text-sm text-gray-700" id="infoPaginacion"></div>
+                <div class="flex gap-2">
+                    <button onclick="paginaAnterior()" id="btnAnterior" 
+                            class="px-3 py-1 border rounded hover:bg-gray-100 disabled:opacity-50">
+                        Anterior
+                    </button>
+                    <span class="px-3 py-1" id="paginaActual">1</span>
+                    <button onclick="paginaSiguiente()" id="btnSiguiente"
+                            class="px-3 py-1 border rounded hover:bg-gray-100 disabled:opacity-50">
+                        Siguiente
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal detalle notificación -->
+    <div id="modalNotificacion" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-lg w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold" id="modalTitulo">Detalle de Notificación</h2>
+                <button onclick="cerrarModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="material-icons">close</i>
+                </button>
+            </div>
+            
+            <div id="detalleNotificacion" class="space-y-4">
+                <!-- Se llena con JavaScript -->
+            </div>
+
+            <div class="flex justify-end gap-2 mt-4">
+                <button onclick="cerrarModal()" 
+                        class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./Notificaciones.ts"></script>
+</body>
+</html>

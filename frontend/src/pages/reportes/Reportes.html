@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Reportes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div id="navbar"></div>
+    
+    <div class="flex">
+        <div id="sidebar"></div>
+        
+        <main class="flex-1 p-6">
+            <h1 class="text-2xl font-bold mb-6">Reportes y Estadísticas</h1>
+
+            <!-- Filtros de reportes -->
+            <div class="bg-white p-4 rounded-lg shadow mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Tipo de Reporte</label>
+                        <select id="tipoReporte" class="w-full border rounded-lg p-2.5">
+                            <option value="tareas">Tareas</option>
+                            <option value="usuarios">Usuarios</option>
+                            <option value="pedidos">Pedidos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Fecha Desde</label>
+                        <input type="date" id="fechaDesde" class="w-full border rounded-lg p-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Fecha Hasta</label>
+                        <input type="date" id="fechaHasta" class="w-full border rounded-lg p-2.5">
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <button onclick="generarReporte()" 
+                                class="bg-blue-500 text-white px-4 py-2.5 rounded-lg hover:bg-blue-600 flex items-center gap-2">
+                            <i class="material-icons">assessment</i>
+                            Generar
+                        </button>
+                        <button onclick="exportarPDF()" 
+                                class="bg-green-500 text-white px-4 py-2.5 rounded-lg hover:bg-green-600 flex items-center gap-2">
+                            <i class="material-icons">picture_as_pdf</i>
+                            PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="font-bold mb-4">Distribución por Estado</h3>
+                    <canvas id="graficoEstado" height="250"></canvas>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="font-bold mb-4">Tendencia por Fecha</h3>
+                    <canvas id="graficoTendencia" height="250"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabla de datos -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="font-bold">Detalle de Datos</h3>
+                    <span class="text-sm text-gray-600" id="totalRegistros">Total: 0 registros</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr id="tablaHeaders">
+                                <!-- Se llena con JavaScript -->
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos" class="divide-y divide-gray-200">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./Reportes.ts"></script>
+</body>
+</html>

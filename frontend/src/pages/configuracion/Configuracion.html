@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDN TaskFlow - Configuración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div id="navbar"></div>
+    
+    <div class="flex">
+        <div id="sidebar"></div>
+        
+        <main class="flex-1 p-6">
+            <h1 class="text-2xl font-bold mb-6">Configuración del Sistema</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Menú lateral -->
+                <div class="col-span-1">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <ul class="divide-y divide-gray-200">
+                            <li>
+                                <button onclick="mostrarSeccion('general')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-general">
+                                    <i class="material-icons text-blue-500">settings</i>
+                                    General
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('perfil')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-perfil">
+                                    <i class="material-icons text-green-500">person</i>
+                                    Mi Perfil
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('seguridad')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-seguridad">
+                                    <i class="material-icons text-yellow-500">security</i>
+                                    Seguridad
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('notificaciones')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-notificaciones">
+                                    <i class="material-icons text-purple-500">notifications</i>
+                                    Notificaciones
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('apariencia')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-apariencia">
+                                    <i class="material-icons text-pink-500">palette</i>
+                                    Apariencia
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('backup')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-backup">
+                                    <i class="material-icons text-indigo-500">backup</i>
+                                    Copias de Seguridad
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="mostrarSeccion('roles')" 
+                                        class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3"
+                                        id="menu-roles">
+                                    <i class="material-icons text-red-500">admin_panel_settings</i>
+                                    Roles y Permisos
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="col-span-2">
+                    <!-- Sección General -->
+                    <div id="seccion-general" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Configuración General</h2>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Sistema</label>
+                                <input type="text" value="NDN TaskFlow" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">URL del Sistema</label>
+                                <input type="text" value="http://localhost:5173" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Zona Horaria</label>
+                                <select class="w-full border rounded-lg p-2.5">
+                                    <option value="America/Bogota">América/Bogotá (GMT-5)</option>
+                                    <option value="America/Mexico_City">América/México (GMT-6)</option>
+                                    <option value="America/Argentina">América/Argentina (GMT-3)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Formato de Fecha</label>
+                                <select class="w-full border rounded-lg p-2.5">
+                                    <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                    <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                    <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Guardar Cambios
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Mi Perfil -->
+                    <div id="seccion-perfil" class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-bold mb-4">Mi Perfil</h2>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-white text-3xl font-bold">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg" id="perfil-nombre">Admin Principal</h3>
+                                <p class="text-gray-600" id="perfil-correo">admin@ndntaskflow.com</p>
+                                <p class="text-sm text-gray-500" id="perfil-rol">Administrador</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                                <input type="text" id="perfil-nombre-input" value="Admin Principal" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                                <input type="email" id="perfil-correo-input" value="admin@ndntaskflow.com" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                                <input type="text" placeholder="+57 300 123 4567" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button onclick="actualizarPerfil()" 
+                                    class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Actualizar Perfil
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Seguridad -->
+                    <div id="seccion-seguridad" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Seguridad</h2>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña Actual</label>
+                                <input type="password" placeholder="********" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nueva Contraseña</label>
+                                <input type="password" placeholder="Nueva contraseña" 
+                                       class="w-full border rounded-lg p-2.5">
+                                <p class="text-xs text-gray-500 mt-1">Mínimo 8 caracteres</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Confirmar Nueva Contraseña</label>
+                                <input type="password" placeholder="Confirmar contraseña" 
+                                       class="w-full border rounded-lg p-2.5">
+                            </div>
+                            
+                            <div class="pt-4">
+                                <h3 class="font-medium mb-2">Autenticación de Dos Factores (2FA)</h3>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div>
+                                        <p class="font-medium">Google Authenticator</p>
+                                        <p class="text-sm text-gray-600">Añade una capa extra de seguridad</p>
+                                    </div>
+                                    <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                        Configurar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Cambiar Contraseña
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Notificaciones -->
+                    <div id="seccion-notificaciones" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Preferencias de Notificaciones</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <div>
+                                    <p class="font-medium">Notificaciones por Email</p>
+                                    <p class="text-sm text-gray-600">Recibir notificaciones en tu correo</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <div>
+                                    <p class="font-medium">Notificaciones en Tiempo Real</p>
+                                    <p class="text-sm text-gray-600">Recibir notificaciones en el navegador</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="pt-4">
+                                <h3 class="font-medium mb-2">Notificaciones por:</h3>
+                                
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="notif-tareas" checked class="mr-2">
+                                        <label for="notif-tareas">Nuevas tareas asignadas</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="notif-estado" checked class="mr-2">
+                                        <label for="notif-estado">Cambios de estado en tareas</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="notif-comentarios" checked class="mr-2">
+                                        <label for="notif-comentarios">Comentarios en tareas</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="notif-vencidas" checked class="mr-2">
+                                        <label for="notif-vencidas">Tareas próximas a vencer</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="notif-pedidos" checked class="mr-2">
+                                        <label for="notif-pedidos">Nuevos pedidos</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Guardar Preferencias
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Apariencia -->
+                    <div id="seccion-apariencia" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Apariencia</h2>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tema</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="border rounded-lg p-3 text-center cursor-pointer hover:bg-gray-50">
+                                        <div class="w-full h-20 bg-white border rounded mb-2"></div>
+                                        <span class="text-sm">Claro</span>
+                                    </div>
+                                    <div class="border rounded-lg p-3 text-center cursor-pointer hover:bg-gray-50 bg-gray-900 text-white">
+                                        <div class="w-full h-20 bg-gray-800 border rounded mb-2"></div>
+                                        <span class="text-sm">Oscuro</span>
+                                    </div>
+                                    <div class="border rounded-lg p-3 text-center cursor-pointer hover:bg-gray-50">
+                                        <div class="w-full h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded mb-2"></div>
+                                        <span class="text-sm">Automático</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Color Principal</label>
+                                <div class="flex gap-2">
+                                    <button class="w-8 h-8 rounded-full bg-blue-500 border-2 border-blue-300"></button>
+                                    <button class="w-8 h-8 rounded-full bg-green-500 hover:border-2 hover:border-gray-300"></button>
+                                    <button class="w-8 h-8 rounded-full bg-purple-500 hover:border-2 hover:border-gray-300"></button>
+                                    <button class="w-8 h-8 rounded-full bg-red-500 hover:border-2 hover:border-gray-300"></button>
+                                    <button class="w-8 h-8 rounded-full bg-yellow-500 hover:border-2 hover:border-gray-300"></button>
+                                    <button class="w-8 h-8 rounded-full bg-indigo-500 hover:border-2 hover:border-gray-300"></button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tamaño de Fuente</label>
+                                <select class="w-full border rounded-lg p-2.5">
+                                    <option>Pequeño</option>
+                                    <option selected>Mediano</option>
+                                    <option>Grande</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Aplicar Cambios
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Backup -->
+                    <div id="seccion-backup" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Copias de Seguridad</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h3 class="font-medium mb-2">Último Backup</h3>
+                                <p class="text-sm text-gray-600">2024-01-15 03:00 AM</p>
+                                <p class="text-sm text-gray-600">Tamaño: 245 MB</p>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-medium mb-2">Programar Backup Automático</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm text-gray-600 mb-1">Frecuencia</label>
+                                        <select class="w-full border rounded-lg p-2.5">
+                                            <option>Diario</option>
+                                            <option>Semanal</option>
+                                            <option>Mensual</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm text-gray-600 mb-1">Hora</label>
+                                        <input type="time" value="03:00" class="w-full border rounded-lg p-2.5">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-medium mb-2">Historial de Backups</h3>
+                                <div class="border rounded-lg overflow-hidden">
+                                    <table class="w-full text-sm">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-4 py-2 text-left">Fecha</th>
+                                                <th class="px-4 py-2 text-left">Tamaño</th>
+                                                <th class="px-4 py-2 text-left">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y">
+                                            <tr>
+                                                <td class="px-4 py-2">2024-01-15 03:00</td>
+                                                <td class="px-4 py-2">245 MB</td>
+                                                <td class="px-4 py-2">
+                                                    <button class="text-blue-600 hover:text-blue-800 mr-2">
+                                                        <i class="material-icons text-sm">download</i>
+                                                    </button>
+                                                    <button class="text-green-600 hover:text-green-800">
+                                                        <i class="material-icons text-sm">restore</i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-2">2024-01-14 03:00</td>
+                                                <td class="px-4 py-2">242 MB</td>
+                                                <td class="px-4 py-2">
+                                                    <button class="text-blue-600 hover:text-blue-800 mr-2">
+                                                        <i class="material-icons text-sm">download</i>
+                                                    </button>
+                                                    <button class="text-green-600 hover:text-green-800">
+                                                        <i class="material-icons text-sm">restore</i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex gap-2">
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+                                Crear Backup Ahora
+                            </button>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                Guardar Configuración
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sección Roles -->
+                    <div id="seccion-roles" class="bg-white rounded-lg shadow p-6 hidden">
+                        <h2 class="text-xl font-bold mb-4">Roles y Permisos</h2>
+                        
+                        <div class="mb-4 flex justify-end">
+                            <button class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">
+                                + Nuevo Rol
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="border rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h3 class="font-bold">Administrador</h3>
+                                        <p class="text-sm text-gray-600">Acceso total al sistema</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800">
+                                            <i class="material-icons">edit</i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-800">
+                                            <i class="material-icons">delete</i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Usuarios</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Tareas</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Reportes</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Configuración</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h3 class="font-bold">Encargado</h3>
+                                        <p class="text-sm text-gray-600">Gestión de tareas y seguimiento</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800">
+                                            <i class="material-icons">edit</i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-800">
+                                            <i class="material-icons">delete</i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Tareas</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Reportes</span>
+                                    <span class="bg-gray-100 text-gray-500 px-2 py-1 rounded mr-2">Usuarios</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h3 class="font-bold">Empleado</h3>
+                                        <p class="text-sm text-gray-600">Ejecución de tareas asignadas</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800">
+                                            <i class="material-icons">edit</i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-800">
+                                            <i class="material-icons">delete</i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded mr-2">Mis Tareas</span>
+                                    <span class="bg-gray-100 text-gray-500 px-2 py-1 rounded mr-2">Reportes</span>
+                                    <span class="bg-gray-100 text-gray-500 px-2 py-1 rounded">Usuarios</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./Configuracion.ts"></script>
+</body>
+</html>

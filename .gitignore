@@ -1,0 +1,57 @@
+# Dependencias
+node_modules/
+package-lock.json
+yarn.lock
+
+# Archivos de compilación
+dist/
+build/
+*.tsbuildinfo
+
+# Base de datos
+*.sql
+*.sqlite
+*.db
+
+# Variables de entorno
+.env
+.env.local
+.env.production
+.env.development
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backups
+*.backup
+*.bak
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Carpetas de sistema
+__pycache__/
+*.pyc
+
+# Archivos de configuración personales
+*.local
